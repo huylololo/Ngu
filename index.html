@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>HoangHuy61 | SMM Elite Panel</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lexend:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #6366f1;
+            --primary-glow: rgba(99, 102, 241, 0.5);
+            --accent: #0ea5e9;
+            --bg: #020617;
+            --card: rgba(15, 23, 42, 0.7);
+        }
+
+        body {
+            background-color: var(--bg);
+            color: #f8fafc;
+            font-family: 'Lexend', sans-serif;
+            overflow-x: hidden;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        /* Hiệu ứng hạt lấp lánh nền */
+        .particles {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: radial-gradient(circle at 50% 50%, #0f172a 0%, #020617 100%);
+            z-index: -1;
+        }
+
+        /* Glassmorphism chuẩn Premium */
+        .glass {
+            background: var(--card);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+            box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.8);
+        }
+
+        .glass-card {
+            background: linear-gradient(135deg, rgba(255,255,255,0.03) 0%, rgba(255,255,255,0) 100%);
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .glass-card:hover {
+            border-color: var(--primary);
+            box-shadow: 0 0 20px var(--primary-glow);
+            transform: translateY(-5px);
+        }
+
+        /* Sidebar & Nav */
+        .nav-active {
+            background: linear-gradient(90deg, var(--primary) 0%, transparent 100%);
+            color: white !important;
+            border-left: 4px solid #fff;
+        }
+
+        /* QR Animation */
+        .qr-container {
+            position: relative;
+            padding: 12px;
+            background: white;
+            border-radius: 2rem;
+            overflow: hidden;
+        }
+        .qr-scanner {
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 4px;
+            background: var(--primary);
+            box-shadow: 0 0 20px var(--primary);
+            animation: scan 3s ease-in-out infinite;
+            z-index: 5;
+        }
+        @keyframes scan {
+            0%, 100% { top: 5%; }
+            50% { top: 95%; }
+        }
+
+        /* Toast Animation */
+        .toast {
+            position: fixed;
+            top: 1.5rem;
+            right: 1.5rem;
+            z-index: 1000;
+            transform: translateX(150%);
+            transition: transform 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+        .toast.show { transform: translateX(0); }
+
+        /* Custom Input */
+        input, select {
+            background: rgba(15, 23, 42, 0.6) !important;
+            border: 1px solid rgba(255,255,255,0.1) !important;
+            color: white !important;
+            transition: all 0.3s;
+        }
+        input:focus, select:focus {
+            border-color: var(--primary) !important;
+            box-shadow: 0 0 10px var(--primary-glow) !important;
+        }
+
+        /* Tab Transition */
+        .tab-pane { display: none; }
+        .tab-pane.active { 
+            display: block; 
+            animation: slideUp 0.5s ease;
+        }
+        @keyframes slideUp {
+            from { opacity: 0; transform: translateY(20px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .shimmer {
+            background: linear-gradient(90deg, transparent, rgba(255,255,255,0.05), transparent);
+            background-size: 200% 100%;
+            animation: shimmer 2s infinite;
+        }
+        @keyframes shimmer {
+            0% { background-position: -200% 0; }
+            100% { background-position: 200% 0; }
+        }
+    </style>
+</head>
+<body class="selection:bg-indigo-500/30">
+
+<div class="particles"></div>
+
+<!-- Toast System -->
+<div id="toast" class="toast glass p-5 rounded-3xl flex items-center gap-4 min-w-[300px] border-l-4 border-indigo-500">
+    <div class="w-12 h-12 bg-indigo-500/20 rounded-2xl flex items-center justify-center text-indigo-400">
+        <i class="fas fa-check-circle text-xl"></i>
+    </div>
+    <div class="flex-1">
+        <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest">Hệ thống nạp tiền</p>
+        <p id="toast-msg" class="text-xs font-bold text-white">Chào mừng bạn quay trở lại!</p>
+    </div>
+    <button onclick="hideToast()" class="text-slate-500 hover:text-white"><i class="fas fa-times"></i></button>
+</div>
+
+<div class="flex min-h-screen">
+    <!-- Desktop Sidebar -->
+    <aside class="w-72 glass h-screen sticky top-0 hidden lg:flex flex-col z-50">
+        <div class="p-8 border-b border-white/5 flex items-center gap-4">
+            <div class="w-12 h-12 bg-indigo-600 rounded-2xl flex items-center justify-center font-black italic text-xl shadow-lg shadow-indigo-600/40">H</div>
+            <div>
+                <h1 class="text-xl font-black italic tracking-tighter uppercase">HoangHuy61</h1>
+                <p class="text-[9px] font-bold text-indigo-400 tracking-[0.2em] uppercase">Elite Edition</p>
+            </div>
+        </div>
+
+        <nav class="flex-1 p-6 space-y-3">
+            <button onclick="switchTab('home', this)" class="nav-active w-full p-4 rounded-2xl flex items-center gap-4 text-sm font-bold text-slate-400 hover:text-white transition group">
+                <i class="fas fa-home group-hover:scale-110 transition"></i> Trang Chủ
+            </button>
+            <button onclick="switchTab('services', this)" class="w-full p-4 rounded-2xl flex items-center gap-4 text-sm font-bold text-slate-400 hover:text-white transition group">
+                <i class="fas fa-rocket text-orange-400 group-hover:scale-110 transition"></i> Dịch Vụ Buff
+            </button>
+            <button onclick="switchTab('deposit', this)" class="w-full p-4 rounded-2xl flex items-center gap-4 text-sm font-bold text-slate-400 hover:text-white transition group">
+                <i class="fas fa-wallet text-emerald-400 group-hover:scale-110 transition"></i> Nạp Tiền Ví
+            </button>
+            <button class="w-full p-4 rounded-2xl flex items-center gap-4 text-sm font-bold text-slate-400 hover:text-white transition group">
+                <i class="fas fa-headset text-pink-400 group-hover:scale-110 transition"></i> Hỗ Trợ Kỹ Thuật
+            </button>
+        </nav>
+
+        <div class="p-6">
+            <div class="glass p-4 rounded-3xl border border-white/5 flex items-center gap-3">
+                <div class="w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center font-bold">V</div>
+                <div class="overflow-hidden">
+                    <p class="text-xs font-black truncate">Võ Hoàng Huy</p>
+                    <p class="text-[9px] text-emerald-400 font-bold uppercase tracking-widest">Admin Online</p>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <!-- Main Content -->
+    <main class="flex-1 flex flex-col min-w-0">
+        <!-- Top Bar -->
+        <header class="h-24 glass sticky top-0 z-40 flex items-center justify-between px-6 lg:px-12 border-b border-white/5">
+            <div class="flex items-center gap-4">
+                <button class="lg:hidden w-10 h-10 glass rounded-xl flex items-center justify-center text-white"><i class="fas fa-bars"></i></button>
+                <h2 id="header-title" class="text-sm lg:text-lg font-black italic tracking-widest text-indigo-400 uppercase">Trang Chủ</h2>
+            </div>
+            
+            <div class="flex items-center gap-4 lg:gap-10">
+                <div class="hidden sm:block text-right">
+                    <p class="text-[9px] font-bold text-slate-500 uppercase tracking-widest">Số dư khả dụng</p>
+                    <p class="text-2xl font-black text-emerald-400 tabular-nums">25,850,000đ</p>
+                </div>
+                <div class="w-10 h-10 glass rounded-xl flex items-center justify-center text-white relative">
+                    <i class="fas fa-bell"></i>
+                    <span class="absolute -top-1 -right-1 w-3 h-3 bg-red-500 border-2 border-[#020617] rounded-full"></span>
+                </div>
+            </div>
+        </header>
+
+        <div class="p-4 lg:p-10 max-w-7xl mx-auto w-full">
+            
+            <!-- TAB: HOME -->
+            <div id="tab-home" class="tab-pane active space-y-10">
+                <div class="glass p-10 lg:p-20 rounded-[3.5rem] relative overflow-hidden flex flex-col lg:flex-row items-center gap-12 group">
+                    <div class="absolute -top-24 -left-24 w-96 h-96 bg-indigo-600/10 rounded-full blur-[100px]"></div>
+                    <div class="relative z-10 flex-1 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 bg-indigo-500/10 px-4 py-1.5 rounded-full mb-8">
+                            <span class="w-2 h-2 bg-indigo-500 rounded-full animate-ping"></span>
+                            <span class="text-[10px] font-black text-indigo-400 uppercase tracking-widest">Hệ thống Auto 24/7</span>
+                        </div>
+                        <h1 class="text-4xl lg:text-7xl font-black mb-6 leading-tight tracking-tighter">DỊCH VỤ <br><span class="text-transparent bg-clip-text bg-gradient-to-r from-indigo-400 to-cyan-400 italic">SOCIAL MEDIA</span> <br>SỐ 1 VIỆT NAM</h1>
+                        <p class="text-slate-400 text-base lg:text-lg mb-10 max-w-xl mx-auto lg:mx-0">Tăng Like, Follow, View tự động với chi phí thấp nhất. Hệ thống chạy bằng Server riêng, đảm bảo an toàn tuyệt đối cho tài khoản khách hàng.</p>
+                        <div class="flex flex-wrap gap-4 justify-center lg:justify-start">
+                            <button onclick="switchTab('services', null)" class="px-10 py-5 bg-indigo-600 rounded-2xl font-black text-lg shadow-2xl shadow-indigo-600/30 hover:scale-105 active:scale-95 transition">TRẢI NGHIỆM NGAY</button>
+                            <button onclick="switchTab('deposit', null)" class="px-10 py-5 glass rounded-2xl font-black text-lg border border-white/10 hover:bg-white/5 transition">NẠP TIỀN VÍ</button>
+                        </div>
+                    </div>
+                    <div class="relative w-full lg:w-96 flex justify-center">
+                        <i class="fas fa-rocket text-[150px] lg:text-[250px] text-indigo-500/20 absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2"></i>
+                        <img src="https://cdni.iconscout.com/illustration/premium/thumb/social-media-management-illustration-download-in-svg-png-gif-file-formats--marketing-strategy-digital-content-advertising-concept-pack-business-illustrations-5383115.png" class="w-full h-auto relative drop-shadow-2xl animate-bounce" style="animation-duration: 4s;">
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="glass p-8 rounded-3xl text-center border-b-4 border-indigo-500 group hover:bg-indigo-500/5 transition">
+                        <i class="fas fa-users text-3xl text-indigo-500 mb-4 group-hover:rotate-12 transition"></i>
+                        <p class="text-3xl font-black">154.2k</p>
+                        <p class="text-[10px] font-bold text-slate-500 uppercase mt-2">Người dùng tin tưởng</p>
+                    </div>
+                    <div class="glass p-8 rounded-3xl text-center border-b-4 border-emerald-500 group hover:bg-emerald-500/5 transition">
+                        <i class="fas fa-check-double text-3xl text-emerald-500 mb-4 group-hover:scale-125 transition"></i>
+                        <p class="text-3xl font-black">2.5M+</p>
+                        <p class="text-[10px] font-bold text-slate-500 uppercase mt-2">Đơn đã hoàn thành</p>
+                    </div>
+                    <div class="glass p-8 rounded-3xl text-center border-b-4 border-orange-500 group hover:bg-orange-500/5 transition">
+                        <i class="fas fa-bolt text-3xl text-orange-500 mb-4 group-hover:animate-pulse transition"></i>
+                        <p class="text-3xl font-black">0.5s</p>
+                        <p class="text-[10px] font-bold text-slate-500 uppercase mt-2">Tốc độ trung bình</p>
+                    </div>
+                    <div class="glass p-8 rounded-3xl text-center border-b-4 border-pink-500 group hover:bg-pink-500/5 transition">
+                        <i class="fas fa-heart text-3xl text-pink-500 mb-4 group-hover:scale-110 transition"></i>
+                        <p class="text-3xl font-black">100%</p>
+                        <p class="text-[10px] font-bold text-slate-500 uppercase mt-2">Hài lòng tuyệt đối</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: DEPOSIT -->
+            <div id="tab-deposit" class="tab-pane space-y-10">
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-10 items-start">
+                    <div class="glass p-10 lg:p-14 rounded-[4rem] space-y-10 relative overflow-hidden">
+                        <div class="absolute -top-10 -right-10 w-40 h-40 bg-emerald-500/10 rounded-full blur-3xl"></div>
+                        <h3 class="text-3xl font-black italic tracking-tighter uppercase flex items-center gap-4">
+                            <i class="fas fa-credit-card text-indigo-500"></i> Nạp Tiền Tài Khoản
+                        </h3>
+                        
+                        <div class="space-y-6">
+                            <div class="p-6 bg-white/5 rounded-3xl border border-white/5 flex justify-between items-center group transition hover:border-indigo-500">
+                                <div class="flex-1">
+                                    <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Số tài khoản (MB Bank)</p>
+                                    <p id="stk" class="text-3xl font-black text-indigo-400 tracking-tighter tabular-nums">0383603589</p>
+                                </div>
+                                <button onclick="copy('stk', this)" class="w-14 h-14 rounded-2xl bg-indigo-500/10 text-indigo-500 flex items-center justify-center hover:bg-indigo-600 hover:text-white transition shadow-lg">
+                                    <i class="fas fa-copy text-xl"></i>
+                                </button>
+                            </div>
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                                <div class="p-6 bg-white/5 rounded-3xl border border-white/5">
+                                    <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Chủ tài khoản</p>
+                                    <p class="text-lg font-black uppercase">VO HOANG HUY</p>
+                                </div>
+                                <div class="p-6 bg-white/5 rounded-3xl border border-white/5">
+                                    <p class="text-[10px] font-black text-slate-500 uppercase tracking-widest mb-1">Tình trạng</p>
+                                    <p class="text-lg font-black text-emerald-400 uppercase">Hoạt động 24/7</p>
+                                </div>
+                            </div>
+                            <div class="p-10 bg-gradient-to-br from-indigo-600 to-blue-700 rounded-[3rem] flex flex-col md:flex-row justify-between items-center gap-6 shadow-2xl shadow-indigo-600/40 relative overflow-hidden group">
+                                <div class="absolute inset-0 shimmer opacity-20"></div>
+                                <div class="relative z-10">
+                                    <p class="text-[10px] font-black text-indigo-200 uppercase tracking-widest mb-2">Nội dung chuyển khoản</p>
+                                    <p id="nd" class="text-4xl font-black tracking-widest text-white">NAP HUY61</p>
+                                </div>
+                                <button onclick="copy('nd', this)" class="relative z-10 w-20 h-20 rounded-3xl bg-white/20 text-white flex items-center justify-center hover:bg-white hover:text-indigo-600 transition shadow-xl border border-white/20">
+                                    <i class="fas fa-paste text-2xl"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="p-6 bg-amber-500/10 rounded-3xl border border-amber-500/20 flex gap-4">
+                            <i class="fas fa-info-circle text-amber-500 text-xl"></i>
+                            <p class="text-xs font-bold text-amber-200 leading-relaxed uppercase tracking-tighter">Bạn cần ghi đúng nội dung <span class="text-white underline">NAP HUY61</span> để hệ thống cộng tiền tự động. Nếu sau 5p chưa có tiền, hãy liên hệ Admin.</p>
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col items-center justify-center py-10">
+                        <div class="qr-container group">
+                            <div class="qr-scanner"></div>
+                            <img src="https://lh3.googleusercontent.com/d/1XyO3Vl5X78V0j0r68x296R4Y7N7X-L_L" 
+                                 alt="Mã QR MB Bank Vo Hoang Huy" 
+                                 class="w-72 lg:w-80 h-auto rounded-2xl relative z-0 transition-transform group-hover:scale-[1.02]"
+                                 onerror="this.src='https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=00020101021138580010A00000072701280006970422011403836035890208QRIBFTTA5204501153037045405100005802VN62150811NAP%20HUY61630489D5'">
+                        </div>
+                        <div class="mt-10 text-center space-y-3">
+                            <h4 class="text-2xl font-black italic text-indigo-400 uppercase">Quét mã thanh toán</h4>
+                            <p class="text-[10px] font-black text-slate-500 uppercase tracking-[0.3em]">Hỗ trợ tất cả ngân hàng & ví điện tử</p>
+                        </div>
+                        <div class="mt-12 flex gap-8 opacity-40 grayscale hover:grayscale-0 transition duration-1000">
+                            <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/Logo_MB_Bank_new.png/1200px-Logo_MB_Bank_new.png" class="h-6">
+                            <img src="https://static.mservice.io/img/logo-momo.png" class="h-6">
+                            <img src="https://pay.vnpay.vn/images/vnpay-logo-en.svg" class="h-6">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- TAB: SERVICES -->
+            <div id="tab-services" class="tab-pane">
+                <div class="grid grid-cols-1 xl:grid-cols-3 gap-10">
+                    <div class="xl:col-span-2 glass p-10 lg:p-14 rounded-[4rem] space-y-10">
+                        <h3 class="text-3xl font-black italic tracking-tighter uppercase flex items-center gap-4">
+                            <i class="fas fa-rocket text-indigo-500"></i> Khởi tạo dịch vụ
+                        </h3>
+
+                        <div class="space-y-8">
+                            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                <div class="space-y-3">
+                                    <label class="text-[10px] font-black text-slate-500 uppercase tracking-widest ml-2">Chọn nền tảng</label>
+                                    <select class="w-full p-5 rounded-2xl 
